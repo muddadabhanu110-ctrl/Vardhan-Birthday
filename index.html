@@ -5,13 +5,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Happy Birthday Janu</title>
+<title>Happy Birthday Janu 💛</title>
 
 <style>
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
 }
 
 body {
@@ -21,10 +25,11 @@ body {
     text-align: center;
 }
 
+/* PAGE DESIGN */
 .page {
     display: none;
     min-height: 100vh;
-    padding: 75px 18px 35px;
+    padding: 85px 18px 40px;
     justify-content: center;
     align-items: center;
     flex-direction: column;
@@ -48,6 +53,10 @@ h1 {
     font-size: clamp(32px, 8vw, 52px);
 }
 
+h2 {
+    font-size: 25px;
+}
+
 p {
     max-width: 650px;
     line-height: 1.8;
@@ -55,6 +64,11 @@ p {
     margin: 12px auto;
 }
 
+.gold {
+    color: #f6d77a;
+}
+
+/* BUTTONS */
 button {
     padding: 13px 25px;
     margin: 12px 6px;
@@ -67,6 +81,7 @@ button {
     font-weight: bold;
     font-size: 15px;
     cursor: pointer;
+    transition: .3s;
 }
 
 button:hover {
@@ -74,15 +89,17 @@ button:hover {
     box-shadow: 0 0 20px #d4af37;
 }
 
+/* MUSIC BUTTON */
 .music-control {
     position: fixed;
     top: 12px;
     right: 12px;
-    z-index: 100;
+    z-index: 1000;
     margin: 0;
     padding: 10px 16px;
 }
 
+/* CARDS */
 .card {
     width: min(95%, 650px);
     padding: 25px;
@@ -95,34 +112,39 @@ button:hover {
     box-shadow: 0 0 25px rgba(212,175,55,.15);
 }
 
-.gold {
-    color: #f6d77a;
-}
-
+/* PHOTO GALLERY */
 .gallery {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-    gap: 15px;
-    width: min(95%, 850px);
-    margin: 20px auto;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 16px;
+    width: min(95%, 900px);
+    margin: 25px auto;
 }
 
 .gallery .card {
     width: 100%;
     padding: 10px;
     margin: 0;
+    overflow: hidden;
 }
 
 .gallery img {
     width: 100%;
-    height: 180px;
+    height: 190px;
     object-fit: cover;
 
     border-radius: 12px;
     border: 2px solid #d4af37;
+
     box-shadow: 0 0 15px rgba(212,175,55,.25);
+    transition: transform .4s;
 }
 
+.gallery img:hover {
+    transform: scale(1.04);
+}
+
+/* VIDEOS */
 video {
     width: min(95%, 650px);
     max-height: 400px;
@@ -133,6 +155,20 @@ video {
     background: #000;
 }
 
+/* HEART */
+.heart {
+    color: #f6d77a;
+    font-size: 45px;
+    animation: beat 1s infinite alternate;
+}
+
+@keyframes beat {
+    to {
+        transform: scale(1.2);
+    }
+}
+
+/* CANDLE */
 .candle {
     font-size: 90px;
     cursor: pointer;
@@ -140,26 +176,23 @@ video {
 }
 
 @keyframes glow {
-    from { text-shadow: 0 0 10px orange; }
-    to { text-shadow: 0 0 35px gold; }
+    from {
+        text-shadow: 0 0 10px orange;
+    }
+
+    to {
+        text-shadow: 0 0 35px gold;
+    }
 }
 
-.heart {
-    color: #f6d77a;
-    font-size: 35px;
-    animation: beat 1s infinite alternate;
-}
-
-@keyframes beat {
-    to { transform: scale(1.2); }
-}
-
+/* FOOTER */
 footer {
     color: #c9a44c;
     margin-top: 25px;
     font-size: 13px;
 }
 
+/* CONFETTI */
 .confetti {
     position: fixed;
     top: -20px;
@@ -167,7 +200,7 @@ footer {
     font-size: 18px;
     animation: fall 5s linear infinite;
     pointer-events: none;
-    z-index: 10;
+    z-index: 2000;
 }
 
 @keyframes fall {
@@ -176,15 +209,29 @@ footer {
         opacity: 0;
     }
 }
+
+/* MOBILE */
+@media(max-width: 500px) {
+    .gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .gallery img {
+        height: 145px;
+    }
+
+    .card {
+        padding: 16px;
+    }
+}
 </style>
 </head>
 
 <body>
 
-<!-- BACKGROUND MUSIC -->
+<!-- BACKGROUND SONG -->
 <audio id="birthdaySong" loop preload="metadata">
     <source src="janu-song.mpeg" type="audio/mpeg">
-    Your browser does not support audio.
 </audio>
 
 <button class="music-control"
@@ -192,6 +239,7 @@ footer {
         onclick="toggleMusic()">
     🎵 Play Music
 </button>
+
 
 <!-- PAGE 1: WELCOME -->
 <section class="page active" id="page1">
@@ -206,11 +254,14 @@ footer {
         A special celebration has been created just for you.
     </p>
 
+    <p>Get ready for your beautiful birthday surprises!</p>
+
     <button onclick="showPage(2)">
         Open Your Surprise ✨
     </button>
 
 </section>
+
 
 <!-- PAGE 2: BIRTHDAY WISHES -->
 <section class="page" id="page2">
@@ -231,9 +282,12 @@ footer {
             bring wonderful opportunities into your life.
         </p>
 
-        <p class="gold">
-            Keep shining and keep smiling!
+        <p>
+            May your life always shine with happiness,
+            success and positivity.
         </p>
+
+        <h2 class="gold">Keep Shining! ✨</h2>
 
     </div>
 
@@ -242,6 +296,7 @@ footer {
     </button>
 
 </section>
+
 
 <!-- PAGE 3: MEMORIES GALLERY -->
 <section class="page" id="page3">
@@ -255,37 +310,37 @@ footer {
     <div class="gallery">
 
         <div class="card">
-            <img src="memories/hema1.jpeg" alt="Memory 1">
+            <img src="hema1.jpeg" alt="Memory 1">
             <p class="gold">Memory 1 💛</p>
         </div>
 
         <div class="card">
-            <img src="memories/hema2.jpeg" alt="Memory 2">
+            <img src="hema2.jpeg" alt="Memory 2">
             <p class="gold">Memory 2 ✨</p>
         </div>
 
         <div class="card">
-            <img src="memories/hema3.jpeg" alt="Memory 3">
+            <img src="hema3.jpeg" alt="Memory 3">
             <p class="gold">Memory 3 💛</p>
         </div>
 
         <div class="card">
-            <img src="memories/hema4.jpeg" alt="Memory 4">
+            <img src="hema4.jpeg" alt="Memory 4">
             <p class="gold">Memory 4 ✨</p>
         </div>
 
         <div class="card">
-            <img src="memories/hema5.jpeg" alt="Memory 5">
+            <img src="hema5.jpeg" alt="Memory 5">
             <p class="gold">Memory 5 💛</p>
         </div>
 
         <div class="card">
-            <img src="memories/hema6.jpeg" alt="Memory 6">
+            <img src="hema6.jpeg" alt="Memory 6">
             <p class="gold">Memory 6 ✨</p>
         </div>
 
         <div class="card">
-            <img src="memories/hema7.jpeg" alt="Memory 7">
+            <img src="hema7.jpeg" alt="Memory 7">
             <p class="gold">Memory 7 💛</p>
         </div>
 
@@ -296,6 +351,7 @@ footer {
     </button>
 
 </section>
+
 
 <!-- PAGE 4: CANDLE WISH -->
 <section class="page" id="page4">
@@ -322,6 +378,7 @@ footer {
 
 </section>
 
+
 <!-- PAGE 5: CAKE CUTTING -->
 <section class="page" id="page5">
 
@@ -345,7 +402,8 @@ footer {
 
 </section>
 
-<!-- PAGE 6: MAIN VIDEO -->
+
+<!-- PAGE 6: MAIN BIRTHDAY VIDEO -->
 <section class="page" id="page6">
 
     <h1>A Special Birthday Video 🎬</h1>
@@ -369,12 +427,14 @@ footer {
 
 </section>
 
+
 <!-- PAGE 7: SIX GIFT VIDEOS -->
 <section class="page" id="page7">
 
     <h1>Six Special Gifts 🎁</h1>
 
     <p>Enjoy each little surprise!</p>
+
 
     <div class="card">
 
@@ -386,6 +446,7 @@ footer {
 
     </div>
 
+
     <div class="card">
 
         <h2>Gift 2 – Candle Surprise</h2>
@@ -395,6 +456,7 @@ footer {
         </video>
 
     </div>
+
 
     <div class="card">
 
@@ -406,6 +468,7 @@ footer {
 
     </div>
 
+
     <div class="card">
 
         <h2>Gift 4 – Cake Celebration</h2>
@@ -415,6 +478,7 @@ footer {
         </video>
 
     </div>
+
 
     <div class="card">
 
@@ -426,6 +490,7 @@ footer {
 
     </div>
 
+
     <div class="card">
 
         <h2>Gift 6 – Final Wish</h2>
@@ -436,11 +501,13 @@ footer {
 
     </div>
 
+
     <button onclick="showPage(8)">
         Read Your Final Letter 💌
     </button>
 
 </section>
+
 
 <!-- PAGE 8: FINAL LETTER -->
 <section class="page" id="page8">
@@ -459,16 +526,21 @@ footer {
         <p>
             Thank you for being a wonderful person.
             May your life be filled with joy, success,
-            good memories and countless reasons to smile.
+            beautiful memories and countless reasons to smile.
         </p>
 
-        <p class="gold">
+        <p>
+            Keep smiling, keep shining and always believe
+            in yourself.
+        </p>
+
+        <h2 class="gold">
             Happy Birthday once again, Janu!
-        </p>
+        </h2>
 
-        <h2>With love,</h2>
+        <p>With lots of love,</p>
 
-        <h1from Hemallu💛</h1>
+        <h1>from hemallu💛</h1>
 
     </div>
 
@@ -481,6 +553,7 @@ footer {
     </footer>
 
 </section>
+
 
 <script>
 
@@ -501,7 +574,8 @@ function showPage(number) {
 
 }
 
-// BACKGROUND MUSIC
+
+// BACKGROUND MUSIC PLAY / PAUSE
 const birthdaySong =
     document.getElementById("birthdaySong");
 
@@ -523,7 +597,7 @@ async function toggleMusic() {
             musicButton.textContent = "🎵 Play Music";
 
             alert(
-                "Music could not play. Please check janu-song.mp3."
+                "Music could not play. Check janu-song.mp3 filename."
             );
 
         }
@@ -538,14 +612,16 @@ async function toggleMusic() {
 
 }
 
-// UPDATE BUTTON IF MUSIC STOPS
-birthdaySong.addEventListener("pause", () => {
+
+// UPDATE MUSIC BUTTON
+birthdaySong.addEventListener("pause", function() {
     musicButton.textContent = "🎵 Play Music";
 });
 
-birthdaySong.addEventListener("play", () => {
+birthdaySong.addEventListener("play", function() {
     musicButton.textContent = "⏸ Pause Music";
 });
+
 
 // CANDLE WISH
 function blowCandle() {
@@ -556,6 +632,7 @@ function blowCandle() {
         "Your wish is sent to the universe! 💛";
 
 }
+
 
 // CAKE CELEBRATION
 function cutCake() {
@@ -568,6 +645,7 @@ function cutCake() {
     createConfetti();
 
 }
+
 
 // CONFETTI EFFECT
 function createConfetti() {
@@ -593,7 +671,9 @@ function createConfetti() {
 
         document.body.appendChild(piece);
 
-        setTimeout(() => piece.remove(), 8000);
+        setTimeout(function() {
+            piece.remove();
+        }, 8000);
 
     }
 
@@ -603,3 +683,4 @@ function createConfetti() {
 
 </body>
 </html>
+
