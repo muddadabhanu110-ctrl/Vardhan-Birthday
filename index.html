@@ -4,6 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Happy Birthday Janu</title>
 
 <style>
@@ -23,10 +24,11 @@ body {
 .page {
     display: none;
     min-height: 100vh;
-    padding: 35px 18px;
+    padding: 75px 18px 35px;
     justify-content: center;
     align-items: center;
     flex-direction: column;
+
     background:
       radial-gradient(circle at top, #30200b, transparent 55%),
       linear-gradient(135deg, #050505, #171006, #050505);
@@ -58,7 +60,9 @@ button {
     margin: 12px 6px;
     border: 1px solid #f6d77a;
     border-radius: 30px;
+
     background: linear-gradient(135deg, #b8860b, #ffe69a);
+
     color: #160f03;
     font-weight: bold;
     font-size: 15px;
@@ -75,16 +79,18 @@ button:hover {
     top: 12px;
     right: 12px;
     z-index: 100;
-    padding: 10px 16px;
     margin: 0;
+    padding: 10px 16px;
 }
 
 .card {
     width: min(95%, 650px);
     padding: 25px;
     margin: 15px auto;
+
     border: 1px solid #c9a44c;
     border-radius: 20px;
+
     background: rgba(255, 255, 255, 0.06);
     box-shadow: 0 0 25px rgba(212,175,55,.15);
 }
@@ -95,24 +101,33 @@ button:hover {
 
 .gallery {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-    gap: 12px;
-    width: min(95%, 700px);
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 15px;
+    width: min(95%, 850px);
     margin: 20px auto;
+}
+
+.gallery .card {
+    width: 100%;
+    padding: 10px;
+    margin: 0;
 }
 
 .gallery img {
     width: 100%;
-    height: 150px;
+    height: 180px;
     object-fit: cover;
+
     border-radius: 12px;
     border: 2px solid #d4af37;
+    box-shadow: 0 0 15px rgba(212,175,55,.25);
 }
 
 video {
     width: min(95%, 650px);
     max-height: 400px;
     margin: 15px auto;
+
     border: 2px solid #d4af37;
     border-radius: 15px;
     background: #000;
@@ -137,12 +152,6 @@ video {
 
 @keyframes beat {
     to { transform: scale(1.2); }
-}
-
-input[type="file"] {
-    max-width: 90%;
-    margin: 15px;
-    color: white;
 }
 
 footer {
@@ -178,147 +187,268 @@ footer {
     Your browser does not support audio.
 </audio>
 
-<button class="music-control" id="musicButton"
+<button class="music-control"
+        id="musicButton"
         onclick="toggleMusic()">
     🎵 Play Music
 </button>
 
 <!-- PAGE 1: WELCOME -->
 <section class="page active" id="page1">
+
     <div class="heart">✦</div>
+
     <h1>Happy Birthday Janu!</h1>
+
     <p>A beautiful day for a beautiful person.</p>
-    <p class="gold">A special celebration has been created just for you.</p>
-    <button onclick="showPage(2)">Open Your Surprise ✨</button>
+
+    <p class="gold">
+        A special celebration has been created just for you.
+    </p>
+
+    <button onclick="showPage(2)">
+        Open Your Surprise ✨
+    </button>
+
 </section>
 
-<!-- PAGE 2: WISHES -->
+<!-- PAGE 2: BIRTHDAY WISHES -->
 <section class="page" id="page2">
+
     <h1>Birthday Wishes 💛</h1>
+
     <div class="card">
+
         <h2>Dear Janu,</h2>
+
         <p>
             Wishing you a birthday filled with happiness,
             beautiful memories, laughter and endless smiles.
         </p>
+
         <p>
             May your dreams come true and may every new day
             bring wonderful opportunities into your life.
         </p>
-        <p class="gold">Keep shining and keep smiling!</p>
+
+        <p class="gold">
+            Keep shining and keep smiling!
+        </p>
+
     </div>
-    <button onclick="showPage(3)">Next Surprise →</button>
+
+    <button onclick="showPage(3)">
+        Next Surprise →
+    </button>
+
 </section>
 
-<!-- PAGE 3: PHOTO GALLERY -->
+<!-- PAGE 3: MEMORIES GALLERY -->
 <section class="page" id="page3">
+
     <h1>Beautiful Memories 📸</h1>
-    <p>Choose your favourite photos to display in this gallery.</p>
 
-    <input type="file" id="photoUpload" accept="image/*" multiple>
+    <p class="gold">
+        Every picture holds a beautiful memory of you, Janu.
+    </p>
 
-    <div class="gallery" id="gallery">
-        <p class="gold">Your selected photos will appear here.</p>
+    <div class="gallery">
+
+        <div class="card">
+            <img src="memories/hema1.jpg" alt="Memory 1">
+            <p class="gold">Memory 1 💛</p>
+        </div>
+
+        <div class="card">
+            <img src="memories/hema2.jpg" alt="Memory 2">
+            <p class="gold">Memory 2 ✨</p>
+        </div>
+
+        <div class="card">
+            <img src="memories/hema3.jpg" alt="Memory 3">
+            <p class="gold">Memory 3 💛</p>
+        </div>
+
+        <div class="card">
+            <img src="memories/hema4.jpg" alt="Memory 4">
+            <p class="gold">Memory 4 ✨</p>
+        </div>
+
+        <div class="card">
+            <img src="memories/hema5.jpg" alt="Memory 5">
+            <p class="gold">Memory 5 💛</p>
+        </div>
+
+        <div class="card">
+            <img src="memories/hema6.jpg" alt="Memory 6">
+            <p class="gold">Memory 6 ✨</p>
+        </div>
+
+        <div class="card">
+            <img src="memories/hema7.jpg" alt="Memory 7">
+            <p class="gold">Memory 7 💛</p>
+        </div>
+
     </div>
 
-    <button onclick="showPage(4)">Next Surprise →</button>
+    <button onclick="showPage(4)">
+        Next Surprise →
+    </button>
+
 </section>
 
-<!-- PAGE 4: CANDLE -->
+<!-- PAGE 4: CANDLE WISH -->
 <section class="page" id="page4">
+
     <h1>Make a Birthday Wish 🕯️</h1>
-    <p>Close your eyes, make a wish and tap the candle!</p>
 
-    <div class="candle" id="candle" onclick="blowCandle()">🕯️</div>
+    <p>
+        Close your eyes, make a wish and tap the candle!
+    </p>
 
-    <h2 id="candleMessage">Your magical wish moment!</h2>
+    <div class="candle"
+         id="candle"
+         onclick="blowCandle()">
+        🕯️
+    </div>
 
-    <button onclick="showPage(5)">Next Surprise →</button>
+    <h2 id="candleMessage">
+        Your magical wish moment!
+    </h2>
+
+    <button onclick="showPage(5)">
+        Next Surprise →
+    </button>
+
 </section>
 
-<!-- PAGE 5: CAKE -->
+<!-- PAGE 5: CAKE CUTTING -->
 <section class="page" id="page5">
+
     <h1>Time for Birthday Cake! 🎂</h1>
 
-    <div style="font-size:100px" id="cake">🎂</div>
+    <div style="font-size:100px" id="cake">
+        🎂
+    </div>
 
-    <p id="cakeMessage">Let's celebrate your special day!</p>
+    <p id="cakeMessage">
+        Let's celebrate your special day!
+    </p>
 
-    <button onclick="cutCake()">Cut the Cake 🎉</button>
-    <button onclick="showPage(6)">Next Surprise →</button>
+    <button onclick="cutCake()">
+        Cut the Cake 🎉
+    </button>
+
+    <button onclick="showPage(6)">
+        Next Surprise →
+    </button>
+
 </section>
 
 <!-- PAGE 6: MAIN VIDEO -->
 <section class="page" id="page6">
+
     <h1>A Special Birthday Video 🎬</h1>
 
     <div class="card">
-        <p class="gold">A little video surprise for Janu!</p>
+
+        <p class="gold">
+            A little video surprise for Janu!
+        </p>
 
         <video controls playsinline preload="metadata">
             <source src="janu-main.mp4" type="video/mp4">
             Your browser does not support this video.
         </video>
+
     </div>
 
-    <button onclick="showPage(7)">Open Your Gifts →</button>
+    <button onclick="showPage(7)">
+        Open Your Gifts →
+    </button>
+
 </section>
 
 <!-- PAGE 7: SIX GIFT VIDEOS -->
 <section class="page" id="page7">
+
     <h1>Six Special Gifts 🎁</h1>
+
     <p>Enjoy each little surprise!</p>
 
     <div class="card">
+
         <h2>Gift 1 – Birthday Wishes</h2>
+
         <video controls playsinline preload="metadata">
             <source src="gift1-wishes.mp4" type="video/mp4">
         </video>
+
     </div>
 
     <div class="card">
+
         <h2>Gift 2 – Candle Surprise</h2>
+
         <video controls playsinline preload="metadata">
             <source src="gift2-candle.mp4" type="video/mp4">
         </video>
+
     </div>
 
     <div class="card">
+
         <h2>Gift 3 – Music Surprise</h2>
+
         <video controls playsinline preload="metadata">
             <source src="gift3-mic-song.mp4" type="video/mp4">
         </video>
+
     </div>
 
     <div class="card">
+
         <h2>Gift 4 – Cake Celebration</h2>
+
         <video controls playsinline preload="metadata">
             <source src="gift4-cake-cutting.mp4" type="video/mp4">
         </video>
+
     </div>
 
     <div class="card">
+
         <h2>Gift 5 – Butterfly Surprise</h2>
+
         <video controls playsinline preload="metadata">
             <source src="gift5-butterfly-love.mp4" type="video/mp4">
         </video>
+
     </div>
 
     <div class="card">
+
         <h2>Gift 6 – Final Wish</h2>
+
         <video controls playsinline preload="metadata">
             <source src="gift6-final-wish.mp4" type="video/mp4">
         </video>
+
     </div>
 
-    <button onclick="showPage(8)">Read Your Final Letter 💌</button>
+    <button onclick="showPage(8)">
+        Read Your Final Letter 💌
+    </button>
+
 </section>
 
 <!-- PAGE 8: FINAL LETTER -->
 <section class="page" id="page8">
+
     <h1>A Little Letter for You 💌</h1>
 
     <div class="card">
+
         <h2>Dear Janu,</h2>
 
         <p>
@@ -337,96 +467,136 @@ footer {
         </p>
 
         <h2>With love,</h2>
-        <h1>Ravali 💛</h1>
+
+        <h1from Hemallu💛</h1>
+
     </div>
 
-    <button onclick="showPage(1)">Replay From Beginning ↻</button>
-    <footer>Made with love for Janu ✨</footer>
+    <button onclick="showPage(1)">
+        Replay From Beginning ↻
+    </button>
+
+    <footer>
+        Made with love for Janu ✨
+    </footer>
+
 </section>
 
 <script>
 
 // PAGE NAVIGATION
 function showPage(number) {
+
     document.querySelectorAll(".page").forEach(page => {
         page.classList.remove("active");
     });
 
-    document.getElementById("page" + number).classList.add("active");
+    document.getElementById("page" + number)
+        .classList.add("active");
 
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
 }
 
-// BACKGROUND MUSIC PLAY / PAUSE
-const birthdaySong = document.getElementById("birthdaySong");
-const musicButton = document.getElementById("musicButton");
+// BACKGROUND MUSIC
+const birthdaySong =
+    document.getElementById("birthdaySong");
+
+const musicButton =
+    document.getElementById("musicButton");
 
 async function toggleMusic() {
+
     if (birthdaySong.paused) {
+
         try {
+
             await birthdaySong.play();
+
             musicButton.textContent = "⏸ Pause Music";
+
         } catch (error) {
-            musicButton.textContent = "🎵 Tap to Play Music";
-            alert("Music could not play. Please check your song file.");
+
+            musicButton.textContent = "🎵 Play Music";
+
+            alert(
+                "Music could not play. Please check janu-song.mp3."
+            );
+
         }
+
     } else {
+
         birthdaySong.pause();
+
         musicButton.textContent = "🎵 Play Music";
+
     }
+
 }
 
-birthdaySong.addEventListener("ended", () => {
+// UPDATE BUTTON IF MUSIC STOPS
+birthdaySong.addEventListener("pause", () => {
     musicButton.textContent = "🎵 Play Music";
 });
 
-// PHOTO GALLERY UPLOAD
-document.getElementById("photoUpload").addEventListener("change", function(event) {
-    const gallery = document.getElementById("gallery");
-    gallery.innerHTML = "";
-
-    Array.from(event.target.files).forEach(file => {
-        const image = document.createElement("img");
-        image.src = URL.createObjectURL(file);
-        image.alt = "Birthday memory";
-        gallery.appendChild(image);
-    });
+birthdaySong.addEventListener("play", () => {
+    musicButton.textContent = "⏸ Pause Music";
 });
 
 // CANDLE WISH
 function blowCandle() {
+
     document.getElementById("candle").innerHTML = "✨";
+
     document.getElementById("candleMessage").innerHTML =
         "Your wish is sent to the universe! 💛";
+
 }
 
 // CAKE CELEBRATION
 function cutCake() {
+
     document.getElementById("cake").innerHTML = "🍰";
+
     document.getElementById("cakeMessage").innerHTML =
         "Yay! Happy Birthday Janu! 🎉";
+
     createConfetti();
+
 }
 
-// CONFETTI
+// CONFETTI EFFECT
 function createConfetti() {
+
     for (let i = 0; i < 45; i++) {
+
         const piece = document.createElement("div");
+
         piece.className = "confetti";
-        piece.innerHTML = ["✦", "★", "❖", "✧"][
-            Math.floor(Math.random() * 4)
-        ];
+
+        piece.innerHTML =
+            ["✦", "★", "❖", "✧"][
+                Math.floor(Math.random() * 4)
+            ];
 
         piece.style.left = Math.random() * 100 + "vw";
+
         piece.style.animationDuration =
             (3 + Math.random() * 4) + "s";
+
         piece.style.animationDelay =
             Math.random() * 2 + "s";
 
         document.body.appendChild(piece);
 
         setTimeout(() => piece.remove(), 8000);
+
     }
+
 }
 
 </script>
