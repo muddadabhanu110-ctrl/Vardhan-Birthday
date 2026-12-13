@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -15,7 +16,7 @@
 body {
     font-family: Georgia, serif;
     background: #080808;
-    color: #fff;
+    color: white;
     text-align: center;
 }
 
@@ -67,6 +68,15 @@ button {
 button:hover {
     transform: scale(1.05);
     box-shadow: 0 0 20px #d4af37;
+}
+
+.music-control {
+    position: fixed;
+    top: 12px;
+    right: 12px;
+    z-index: 100;
+    padding: 10px 16px;
+    margin: 0;
 }
 
 .card {
@@ -161,6 +171,17 @@ footer {
 </head>
 
 <body>
+
+<!-- BACKGROUND MUSIC -->
+<audio id="birthdaySong" loop preload="metadata">
+    <source src="janu-song.mp3" type="audio/mpeg">
+    Your browser does not support audio.
+</audio>
+
+<button class="music-control" id="musicButton"
+        onclick="toggleMusic()">
+    🎵 Play Music
+</button>
 
 <!-- PAGE 1: WELCOME -->
 <section class="page active" id="page1">
@@ -316,7 +337,7 @@ footer {
         </p>
 
         <h2>With love,</h2>
-        <h1>Hemaa💛</h1>
+        <h1>Ravali 💛</h1>
     </div>
 
     <button onclick="showPage(1)">Replay From Beginning ↻</button>
@@ -335,6 +356,29 @@ function showPage(number) {
 
     window.scrollTo({ top: 0, behavior: "smooth" });
 }
+
+// BACKGROUND MUSIC PLAY / PAUSE
+const birthdaySong = document.getElementById("birthdaySong");
+const musicButton = document.getElementById("musicButton");
+
+async function toggleMusic() {
+    if (birthdaySong.paused) {
+        try {
+            await birthdaySong.play();
+            musicButton.textContent = "⏸ Pause Music";
+        } catch (error) {
+            musicButton.textContent = "🎵 Tap to Play Music";
+            alert("Music could not play. Please check your song file.");
+        }
+    } else {
+        birthdaySong.pause();
+        musicButton.textContent = "🎵 Play Music";
+    }
+}
+
+birthdaySong.addEventListener("ended", () => {
+    musicButton.textContent = "🎵 Play Music";
+});
 
 // PHOTO GALLERY UPLOAD
 document.getElementById("photoUpload").addEventListener("change", function(event) {
@@ -369,16 +413,23 @@ function createConfetti() {
     for (let i = 0; i < 45; i++) {
         const piece = document.createElement("div");
         piece.className = "confetti";
-        piece.innerHTML = ["✦", "★", "❖", "✧"][Math.floor(Math.random() * 4)];
+        piece.innerHTML = ["✦", "★", "❖", "✧"][
+            Math.floor(Math.random() * 4)
+        ];
+
         piece.style.left = Math.random() * 100 + "vw";
-        piece.style.animationDuration = (3 + Math.random() * 4) + "s";
-        piece.style.animationDelay = Math.random() * 2 + "s";
+        piece.style.animationDuration =
+            (3 + Math.random() * 4) + "s";
+        piece.style.animationDelay =
+            Math.random() * 2 + "s";
 
         document.body.appendChild(piece);
 
         setTimeout(() => piece.remove(), 8000);
     }
 }
+
 </script>
+
 </body>
 </html>
