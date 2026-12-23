@@ -1,686 +1,292 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Happy Birthday Janu 💛</title>
+<title>Happy Birthday Vardhan annaya 🎉</title>
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
 body {
-    font-family: Georgia, serif;
-    background: #080808;
-    color: white;
-    text-align: center;
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    background:#070b18;
+    color:#f5f7ff;
+    text-align:center;
 }
-
-/* PAGE DESIGN */
 .page {
-    display: none;
-    min-height: 100vh;
-    padding: 85px 18px 40px;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
-
+    display:none;
+    min-height:100vh;
+    padding:85px 18px 40px;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
     background:
-      radial-gradient(circle at top, #30200b, transparent 55%),
-      linear-gradient(135deg, #050505, #171006, #050505);
+      radial-gradient(circle at 15% 10%, rgba(38,92,180,.28), transparent 38%),
+      radial-gradient(circle at 85% 85%, rgba(117,67,190,.22), transparent 38%),
+      linear-gradient(135deg,#070b18,#101a35,#090d20);
 }
-
-.page.active {
-    display: flex;
+.page.active { display:flex; }
+h1,h2 {
+    color:#9edcff;
+    margin-bottom:20px;
+    text-shadow:0 0 18px rgba(65,170,255,.55);
 }
-
-h1, h2 {
-    color: #f6d77a;
-    margin-bottom: 20px;
-    text-shadow: 0 0 15px #b8860b;
-}
-
-h1 {
-    font-size: clamp(32px, 8vw, 52px);
-}
-
-h2 {
-    font-size: 25px;
-}
-
+h1 { font-size:clamp(32px,8vw,52px); }
+h2 { font-size:25px; }
 p {
-    max-width: 650px;
-    line-height: 1.8;
-    font-size: 17px;
-    margin: 12px auto;
+    max-width:650px;
+    line-height:1.8;
+    font-size:17px;
+    margin:12px auto;
 }
-
-.gold {
-    color: #f6d77a;
-}
-
-/* BUTTONS */
+.blue { color:#9edcff; }
 button {
-    padding: 13px 25px;
-    margin: 12px 6px;
-    border: 1px solid #f6d77a;
-    border-radius: 30px;
-
-    background: linear-gradient(135deg, #b8860b, #ffe69a);
-
-    color: #160f03;
-    font-weight: bold;
-    font-size: 15px;
-    cursor: pointer;
-    transition: .3s;
+    padding:13px 25px;
+    margin:12px 6px;
+    border:1px solid #8ed4ff;
+    border-radius:30px;
+    background:linear-gradient(135deg,#1769aa,#9edcff);
+    color:#061426;
+    font-weight:bold;
+    font-size:15px;
+    cursor:pointer;
+    transition:.3s;
 }
-
 button:hover {
-    transform: scale(1.05);
-    box-shadow: 0 0 20px #d4af37;
+    transform:translateY(-2px);
+    box-shadow:0 0 22px rgba(91,190,255,.55);
 }
-
-/* MUSIC BUTTON */
 .music-control {
-    position: fixed;
-    top: 12px;
-    right: 12px;
-    z-index: 1000;
-    margin: 0;
-    padding: 10px 16px;
+    position:fixed;
+    top:12px;
+    right:12px;
+    z-index:1000;
+    margin:0;
+    padding:10px 16px;
 }
-
-/* CARDS */
 .card {
-    width: min(95%, 650px);
-    padding: 25px;
-    margin: 15px auto;
-
-    border: 1px solid #c9a44c;
-    border-radius: 20px;
-
-    background: rgba(255, 255, 255, 0.06);
-    box-shadow: 0 0 25px rgba(212,175,55,.15);
+    width:min(95%,650px);
+    padding:25px;
+    margin:15px auto;
+    border:1px solid rgba(142,212,255,.65);
+    border-radius:20px;
+    background:rgba(255,255,255,.07);
+    box-shadow:0 0 28px rgba(55,140,230,.15);
 }
-
-/* PHOTO GALLERY */
 .gallery {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    gap: 16px;
-    width: min(95%, 900px);
-    margin: 25px auto;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:16px;
+    width:min(95%,900px);
+    margin:25px auto;
 }
-
-.gallery .card {
-    width: 100%;
-    padding: 10px;
-    margin: 0;
-    overflow: hidden;
-}
-
+.gallery .card { width:100%; padding:10px; margin:0; overflow:hidden; }
 .gallery img {
-    width: 100%;
-    height: 190px;
-    object-fit: cover;
-
-    border-radius: 12px;
-    border: 2px solid #d4af37;
-
-    box-shadow: 0 0 15px rgba(212,175,55,.25);
-    transition: transform .4s;
+    width:100%;
+    height:190px;
+    object-fit:cover;
+    border-radius:12px;
+    border:2px solid #75caff;
+    box-shadow:0 0 15px rgba(91,190,255,.2);
+    transition:transform .4s;
 }
-
-.gallery img:hover {
-    transform: scale(1.04);
-}
-
-/* VIDEOS */
+.gallery img:hover { transform:scale(1.04); }
 video {
-    width: min(95%, 650px);
-    max-height: 400px;
-    margin: 15px auto;
-
-    border: 2px solid #d4af37;
-    border-radius: 15px;
-    background: #000;
+    width:min(95%,650px);
+    max-height:400px;
+    margin:15px auto;
+    border:2px solid #75caff;
+    border-radius:15px;
+    background:#000;
 }
-
-/* HEART */
-.heart {
-    color: #f6d77a;
-    font-size: 45px;
-    animation: beat 1s infinite alternate;
+.spark {
+    color:#a5dcff;
+    font-size:48px;
+    animation:float 1.8s infinite ease-in-out alternate;
 }
-
-@keyframes beat {
-    to {
-        transform: scale(1.2);
-    }
-}
-
-/* CANDLE */
+@keyframes float { to { transform:translateY(-10px) rotate(8deg); } }
 .candle {
-    font-size: 90px;
-    cursor: pointer;
-    animation: glow 1.5s infinite alternate;
+    font-size:90px;
+    cursor:pointer;
+    animation:glow 1.5s infinite alternate;
 }
-
 @keyframes glow {
-    from {
-        text-shadow: 0 0 10px orange;
-    }
-
-    to {
-        text-shadow: 0 0 35px gold;
-    }
+    from { text-shadow:0 0 10px #58baff; }
+    to { text-shadow:0 0 35px #b5e7ff; }
 }
-
-/* FOOTER */
-footer {
-    color: #c9a44c;
-    margin-top: 25px;
-    font-size: 13px;
-}
-
-/* CONFETTI */
+footer { color:#9edcff; margin-top:25px; font-size:13px; }
 .confetti {
-    position: fixed;
-    top: -20px;
-    color: gold;
-    font-size: 18px;
-    animation: fall 5s linear infinite;
-    pointer-events: none;
-    z-index: 2000;
+    position:fixed;
+    top:-20px;
+    color:#9edcff;
+    font-size:18px;
+    animation:fall 5s linear infinite;
+    pointer-events:none;
+    z-index:2000;
 }
-
 @keyframes fall {
-    to {
-        transform: translateY(110vh) rotate(720deg);
-        opacity: 0;
-    }
+    to { transform:translateY(110vh) rotate(720deg); opacity:0; }
 }
-
-/* MOBILE */
-@media(max-width: 500px) {
-    .gallery {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .gallery img {
-        height: 145px;
-    }
-
-    .card {
-        padding: 16px;
-    }
+@media(max-width:500px) {
+    .gallery { grid-template-columns:repeat(2,1fr); }
+    .gallery img { height:145px; }
+    .card { padding:16px; }
 }
 </style>
 </head>
 
 <body>
-
-<!-- BACKGROUND SONG -->
 <audio id="birthdaySong" loop preload="metadata">
-    <source src="janu-song.mpeg" type="audio/mpeg">
+    <source src="vardhan-song.mp3" type="audio/mpeg">
 </audio>
 
-<button class="music-control"
-        id="musicButton"
-        onclick="toggleMusic()">
-    🎵 Play Music
-</button>
+<button class="music-control" id="musicButton" onclick="toggleMusic()">🎵 Play Music</button>
 
-
-<!-- PAGE 1: WELCOME -->
 <section class="page active" id="page1">
-
-    <div class="heart">✦</div>
-
-    <h1>Happy Birthday Janu!</h1>
-
-    <p>A beautiful day for a beautiful person.</p>
-
-    <p class="gold">
-        A special celebration has been created just for you.
-    </p>
-
-    <p>Get ready for your beautiful birthday surprises!</p>
-
-    <button onclick="showPage(2)">
-        Open Your Surprise ✨
-    </button>
-
+    <div class="spark">✦ ★ ✦</div>
+    <h1>Happy Birthday Annaya! 🎉</h1>
+    <p>A special day for an amazing brother!</p>
+    <p class="blue">Today is all about celebrating you and the happiness you bring to our family.</p>
+    <p>Get ready for some birthday surprises! 🎁</p>
+    <button onclick="showPage(2)">Open Your Surprise ✨</button>
 </section>
 
-
-<!-- PAGE 2: BIRTHDAY WISHES -->
 <section class="page" id="page2">
-
-    <h1>Birthday Wishes 💛</h1>
-
+    <h1>Birthday Wishes 💙</h1>
     <div class="card">
-
-        <h2>Dear Janu,</h2>
-
-        <p>
-            Wishing you a birthday filled with happiness,
-            beautiful memories, laughter and endless smiles.
-        </p>
-
-        <p>
-            May your dreams come true and may every new day
-            bring wonderful opportunities into your life.
-        </p>
-
-        <p>
-            May your life always shine with happiness,
-            success and positivity.
-        </p>
-
-        <h2 class="gold">Keep Shining! ✨</h2>
-
+        <h2>Dear Vardhan Annaya,</h2>
+        <p>Wishing you a birthday filled with happiness, laughter, good health and unforgettable memories.</p>
+        <p>May every new day bring you fresh opportunities, success in your goals and reasons to smile.</p>
+        <p>Thank you for being a wonderful brother. Keep being strong, kind and amazing!</p>
+        <h2 class="blue">Keep Rocking, Annaya! ⭐</h2>
     </div>
-
-    <button onclick="showPage(3)">
-        Next Surprise →
-    </button>
-
+    <button onclick="showPage(3)">Next Surprise →</button>
 </section>
 
-
-<!-- PAGE 3: MEMORIES GALLERY -->
 <section class="page" id="page3">
-
-    <h1>Beautiful Memories 📸</h1>
-
-    <p class="gold">
-        Every picture holds a beautiful memory of you, Janu.
-    </p>
-
+    <h1>Our Beautiful Memories 📸</h1>
+    <p class="blue">A few special moments and memories with Vardhan Anna.</p>
     <div class="gallery">
-
-        <div class="card">
-            <img src="hema1.jpeg" alt="Memory 1">
-            <p class="gold">Memory 1 💛</p>
-        </div>
-
-        <div class="card">
-            <img src="hema2.jpeg" alt="Memory 2">
-            <p class="gold">Memory 2 ✨</p>
-        </div>
-
-        <div class="card">
-            <img src="hema3.jpeg" alt="Memory 3">
-            <p class="gold">Memory 3 💛</p>
-        </div>
-
-        <div class="card">
-            <img src="hema4.jpeg" alt="Memory 4">
-            <p class="gold">Memory 4 ✨</p>
-        </div>
-
-        <div class="card">
-            <img src="hema5.jpeg" alt="Memory 5">
-            <p class="gold">Memory 5 💛</p>
-        </div>
-
-        <div class="card">
-            <img src="hema6.jpeg" alt="Memory 6">
-            <p class="gold">Memory 6 ✨</p>
-        </div>
-
-        <div class="card">
-            <img src="hema7.jpeg" alt="Memory 7">
-            <p class="gold">Memory 7 💛</p>
-        </div>
-
+        <div class="card"><img src="vardhan1.jpeg" alt="Memory 1"><p class="blue">Memory 1 💙</p></div>
+        <div class="card"><img src="vardhan2.jpeg" alt="Memory 2"><p class="blue">Memory 2 ✨</p></div>
+        <div class="card"><img src="vardhan3.jpeg" alt="Memory 3"><p class="blue">Memory 3 💙</p></div>
+        <div class="card"><img src="vardhan4.jpeg" alt="Memory 4"><p class="blue">Memory 4 ⭐</p></div>
+        <div class="card"><img src="vardhan5.jpeg" alt="Memory 5"><p class="blue">Memory 5 💙</p></div>
+        <div class="card"><img src="vardhan6.jpeg" alt="Memory 6"><p class="blue">Memory 6 ✨</p></div>
+        <div class="card"><img src="vardhan7.jpeg" alt="Memory 7"><p class="blue">Memory 7 💙</p></div>
     </div>
-
-    <button onclick="showPage(4)">
-        Next Surprise →
-    </button>
-
+    <button onclick="showPage(4)">Next Surprise →</button>
 </section>
 
-
-<!-- PAGE 4: CANDLE WISH -->
 <section class="page" id="page4">
-
     <h1>Make a Birthday Wish 🕯️</h1>
-
-    <p>
-        Close your eyes, make a wish and tap the candle!
-    </p>
-
-    <div class="candle"
-         id="candle"
-         onclick="blowCandle()">
-        🕯️
-    </div>
-
-    <h2 id="candleMessage">
-        Your magical wish moment!
-    </h2>
-
-    <button onclick="showPage(5)">
-        Next Surprise →
-    </button>
-
+    <p>Close your eyes, make a wish and tap the candle, Vardhan Anna!</p>
+    <div class="candle" id="candle" onclick="blowCandle()">🕯️</div>
+    <h2 id="candleMessage">Your special wish moment!</h2>
+    <button onclick="showPage(5)">Next Surprise →</button>
 </section>
 
-
-<!-- PAGE 5: CAKE CUTTING -->
 <section class="page" id="page5">
-
     <h1>Time for Birthday Cake! 🎂</h1>
-
-    <div style="font-size:100px" id="cake">
-        🎂
-    </div>
-
-    <p id="cakeMessage">
-        Let's celebrate your special day!
-    </p>
-
-    <button onclick="cutCake()">
-        Cut the Cake 🎉
-    </button>
-
-    <button onclick="showPage(6)">
-        Next Surprise →
-    </button>
-
+    <div style="font-size:100px" id="cake">🎂</div>
+    <p id="cakeMessage">Let's celebrate your special day, Anna!</p>
+    <button onclick="cutCake()">Cut the Cake 🎉</button>
+    <button onclick="showPage(6)">Next Surprise →</button>
 </section>
 
-
-<!-- PAGE 6: MAIN BIRTHDAY VIDEO -->
 <section class="page" id="page6">
-
     <h1>A Special Birthday Video 🎬</h1>
-
     <div class="card">
-
-        <p class="gold">
-            A little video surprise for Janu!
-        </p>
-
+        <p class="blue">A little video surprise for Vardhan Anna!</p>
         <video controls playsinline preload="metadata">
-            <source src="janu-main.mp4" type="video/mp4">
+            <source src="vardhan-main.mp4" type="video/mp4">
             Your browser does not support this video.
         </video>
-
     </div>
-
-    <button onclick="showPage(7)">
-        Open Your Gifts →
-    </button>
-
+    <button onclick="showPage(7)">Open Your Gifts →</button>
 </section>
 
-
-<!-- PAGE 7: SIX GIFT VIDEOS -->
 <section class="page" id="page7">
+    <h1>Special Gifts 🎁</h1>
+    <p>Enjoy each little surprise, Vardhan Annaya!</p>
 
-    <h1>Six Special Gifts 🎁</h1>
+    <div class="card"><h2>Gift 1 – Birthday Wishes</h2><video controls playsinline preload="metadata"><source src="gift1-wishes.mp4" type="video/mp4"></video></div>
+    <div class="card"><h2>Gift 2 – Candle Surprise</h2><video controls playsinline preload="metadata"><source src="gift2-candle.mp4" type="video/mp4"></video></div>
+    <div class="card"><h2>Gift 3 – Music Surprise</h2><video controls playsinline preload="metadata"><source src="gift3-music.mp4" type="video/mp4"></video></div>
+    <div class="card"><h2>Gift 4 – Cake Celebration</h2><video controls playsinline preload="metadata"><source src="gift4-cake.mp4" type="video/mp4"></video></div>
+    <div class="card"><h2>Gift 5 – Fun Surprise</h2><video controls playsinline preload="metadata"><source src="gift5-surprise.mp4" type="video/mp4"></video></div>
+    <div class="card"><h2>Gift 6 – Final Wish</h2><video controls playsinline preload="metadata"><source src="gift6-final.mp4" type="video/mp4"></video></div>
 
-    <p>Enjoy each little surprise!</p>
-
-
-    <div class="card">
-
-        <h2>Gift 1 – Birthday Wishes</h2>
-
-        <video controls playsinline preload="metadata">
-            <source src="gift1-wishes.mp4" type="video/mp4">
-        </video>
-
-    </div>
-
-
-    <div class="card">
-
-        <h2>Gift 2 – Candle Surprise</h2>
-
-        <video controls playsinline preload="metadata">
-            <source src="gift2-candle.mp4" type="video/mp4">
-        </video>
-
-    </div>
-
-
-    <div class="card">
-
-        <h2>Gift 3 – Music Surprise</h2>
-
-        <video controls playsinline preload="metadata">
-            <source src="gift3-mic-song.mp4" type="video/mp4">
-        </video>
-
-    </div>
-
-
-    <div class="card">
-
-        <h2>Gift 4 – Cake Celebration</h2>
-
-        <video controls playsinline preload="metadata">
-            <source src="gift4-cake-cutting.mp4" type="video/mp4">
-        </video>
-
-    </div>
-
-
-    <div class="card">
-
-        <h2>Gift 5 – Butterfly Surprise</h2>
-
-        <video controls playsinline preload="metadata">
-            <source src="gift5-butterfly-love.mp4" type="video/mp4">
-        </video>
-
-    </div>
-
-
-    <div class="card">
-
-        <h2>Gift 6 – Final Wish</h2>
-
-        <video controls playsinline preload="metadata">
-            <source src="gift6-final-wish.mp4" type="video/mp4">
-        </video>
-
-    </div>
-
-
-    <button onclick="showPage(8)">
-        Read Your Final Letter 💌
-    </button>
-
+    <button onclick="showPage(8)">Read Your Final Letter 💌</button>
 </section>
 
-
-<!-- PAGE 8: FINAL LETTER -->
 <section class="page" id="page8">
-
     <h1>A Little Letter for You 💌</h1>
-
     <div class="card">
-
-        <h2>Dear Janu,</h2>
-
-        <p>
-            Today is your special day, and I hope it becomes
-            one of your happiest memories.
-        </p>
-
-        <p>
-            Thank you for being a wonderful person.
-            May your life be filled with joy, success,
-            beautiful memories and countless reasons to smile.
-        </p>
-
-        <p>
-            Keep smiling, keep shining and always believe
-            in yourself.
-        </p>
-
-        <h2 class="gold">
-            Happy Birthday once again, Janu!
-        </h2>
-
+        <h2>Dear  Annaya,</h2>
+        <p>Today is your special day, and I hope it becomes one of your happiest memories.</p>
+        <p>Thank you for being such a special part of our family. May your life be filled with joy, success, good health and countless reasons to smile.</p>
+        <p>May you achieve everything you work hard for. Keep smiling, keep shining and always believe in yourself.</p>
+        <h2 class="blue">Happy Birthday once again, Annaya! 🎂</h2>
         <p>With lots of love,</p>
-
-        <h1>from hemallu💛</h1>
-
+        <h1>From your sister 💙</h1>
     </div>
-
-    <button onclick="showPage(1)">
-        Replay From Beginning ↻
-    </button>
-
-    <footer>
-        Made with love for Janu ✨
-    </footer>
-
+    <button onclick="showPage(1)">Replay From Beginning ↻</button>
+    <footer>Made with love for Anna ✨</footer>
 </section>
-
 
 <script>
-
-// PAGE NAVIGATION
 function showPage(number) {
-
-    document.querySelectorAll(".page").forEach(page => {
-        page.classList.remove("active");
-    });
-
-    document.getElementById("page" + number)
-        .classList.add("active");
-
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
-
+    document.querySelectorAll(".page").forEach(page => page.classList.remove("active"));
+    document.getElementById("page" + number).classList.add("active");
+    window.scrollTo({ top:0, behavior:"smooth" });
 }
 
-
-// BACKGROUND MUSIC PLAY / PAUSE
-const birthdaySong =
-    document.getElementById("birthdaySong");
-
-const musicButton =
-    document.getElementById("musicButton");
+const birthdaySong = document.getElementById("birthdaySong");
+const musicButton = document.getElementById("musicButton");
 
 async function toggleMusic() {
-
     if (birthdaySong.paused) {
-
         try {
-
             await birthdaySong.play();
-
             musicButton.textContent = "⏸ Pause Music";
-
         } catch (error) {
-
             musicButton.textContent = "🎵 Play Music";
-
-            alert(
-                "Music could not play. Check janu-song.mp3 filename."
-            );
-
+            alert("Music could not play. Check that vardhan-song.mp3 is in the same folder.");
         }
-
     } else {
-
         birthdaySong.pause();
-
         musicButton.textContent = "🎵 Play Music";
-
     }
-
 }
 
+birthdaySong.addEventListener("pause", () => musicButton.textContent = "🎵 Play Music");
+birthdaySong.addEventListener("play", () => musicButton.textContent = "⏸ Pause Music");
 
-// UPDATE MUSIC BUTTON
-birthdaySong.addEventListener("pause", function() {
-    musicButton.textContent = "🎵 Play Music";
-});
-
-birthdaySong.addEventListener("play", function() {
-    musicButton.textContent = "⏸ Pause Music";
-});
-
-
-// CANDLE WISH
 function blowCandle() {
-
     document.getElementById("candle").innerHTML = "✨";
-
-    document.getElementById("candleMessage").innerHTML =
-        "Your wish is sent to the universe! 💛";
-
+    document.getElementById("candleMessage").innerHTML = "May all your good wishes come true, Vardhan Anna! 💙";
 }
 
-
-// CAKE CELEBRATION
 function cutCake() {
-
     document.getElementById("cake").innerHTML = "🍰";
-
-    document.getElementById("cakeMessage").innerHTML =
-        "Yay! Happy Birthday Janu! 🎉";
-
+    document.getElementById("cakeMessage").innerHTML = "Yay! Happy Birthday Vardhan Anna! 🎉";
     createConfetti();
-
 }
 
-
-// CONFETTI EFFECT
 function createConfetti() {
-
     for (let i = 0; i < 45; i++) {
-
         const piece = document.createElement("div");
-
         piece.className = "confetti";
-
-        piece.innerHTML =
-            ["✦", "★", "❖", "✧"][
-                Math.floor(Math.random() * 4)
-            ];
-
+        piece.innerHTML = ["✦","★","❖","✧"][Math.floor(Math.random() * 4)];
         piece.style.left = Math.random() * 100 + "vw";
-
-        piece.style.animationDuration =
-            (3 + Math.random() * 4) + "s";
-
-        piece.style.animationDelay =
-            Math.random() * 2 + "s";
-
+        piece.style.animationDuration = (3 + Math.random() * 4) + "s";
+        piece.style.animationDelay = Math.random() * 2 + "s";
         document.body.appendChild(piece);
-
-        setTimeout(function() {
-            piece.remove();
-        }, 8000);
-
+        setTimeout(() => piece.remove(), 8000);
     }
-
 }
-
 </script>
-
 </body>
 </html>
-
